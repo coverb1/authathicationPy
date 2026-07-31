@@ -8,5 +8,5 @@ from rest_framework.permissions import IsAuthenticated,AllowAny
 
 class createUserView(generics.CreateAPIView):
     queryset=User.objects.all() #"Get all users."
-    serializer_class=User #"This view works with the User table."
+    serializer_class=userSerializer #"This view works with the User table."
     permission_classes=[AllowAny]

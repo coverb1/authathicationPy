@@ -2,9 +2,9 @@ from django.contrib.auth.models import User
 from rest_framework  import serializers
 
 class userSerializer(serializers.ModelSerializer):
-    class meta:
+    class Meta:
         model=User
-        fields=["id","userName","password"]
+        fields=["id","username","password"]
         extra_kwarg={"password":{"write_only":True}}
 
         def create(self,validated_data):
