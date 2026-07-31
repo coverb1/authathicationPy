@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework  import serializers
+from .models import Note
 
 class userSerializer(serializers.ModelSerializer):
     class Meta:
@@ -10,3 +11,10 @@ class userSerializer(serializers.ModelSerializer):
     def create(self,validated_data):
             user=User.objects.create_user(**validated_data)
             return user
+
+class NoteSerializer(serializers.ModelSerializer):
+         class Meta:
+              model=Note
+              fields =["id","tittle","content","created_at","author"]
+              extra_kwarg={"author":{"read_only":True}}
+
