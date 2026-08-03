@@ -31,7 +31,15 @@ class createNoteList(generics.ListCreateAPIView):
              print(serializer.error)
 
 
-# class Notedelete(generics,Destro)
+class Notedelete(generics.DestroyAPIView):
+    queryset=Note.objects.all()
+    serializer_class=NoteSerializer
+    permission_classes=[IsAuthenticated]
+
+    def get_queryset(self):
+            user=self.request.user #This gets the current logged-in user.
+            return  Note.objects.filter(author=user) #Give me only notes where the author is this user.
+    
 
 #inshoter ==========================================
 # def perform_create(self, serializer):
